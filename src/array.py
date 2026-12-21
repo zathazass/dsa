@@ -24,4 +24,19 @@ def reverse(nums: list[int]) -> None:
         nums[left], nums[right] = nums[right], nums[left]
         left += 1
         right -= 1
-        
+
+
+def remove_duplicates(nums: list[int]) -> int:
+    length = len(nums)
+    if length == 0: return 0
+    if length < 2: return 1
+
+    i = 0
+    j = 1
+
+    while j < length:
+        if nums[j] != nums[i]:
+            i += 1
+            nums[i] = nums[j]
+        j += 1
+    return i + 1
