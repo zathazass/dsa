@@ -40,3 +40,25 @@ def remove_duplicates(nums: list[int]) -> int:
             nums[i] = nums[j]
         j += 1
     return i + 1
+
+
+def get_third_largest(nums: list[int]) -> int:
+    length = len(nums)
+    if length < 3:
+        return -1
+
+    largest = second = third = -1
+    for i in nums:
+        if i > largest:
+            third = second
+            second = largest
+            largest = i
+
+        if i > second and i != largest:
+            third = second
+            second = i
+
+        if i > third and largest != i and second != i:
+            third = i
+
+    return third
